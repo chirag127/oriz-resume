@@ -1,69 +1,77 @@
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
+import { Label } from '@chirag127/oriz-shell/ui/label'
+import { Progress } from '@chirag127/oriz-shell/ui/progress'
 import { useState } from 'react'
 import { keywordGap, type ResumeData } from '../lib/resume'
+import { Textarea } from './ui/textarea'
 
 export default function AiPanel({ data }: { data: ResumeData }) {
   const [jd, setJd] = useState('')
   const gap = jd.trim() ? keywordGap(data, jd) : null
 
   return (
-    <div className="section">
-      <h2>Job-match check</h2>
-      <p className="empty-hint">
-        Paste a job description. Keyword-gap runs instantly, offline. AI bullet-tailoring lives on
-        each Experience bullet (the “Tailor” button) once you paste a JD here.
-      </p>
-      <div className="field">
-        <label htmlFor="jd">Job description</label>
-        <textarea
-          id="jd"
-          value={jd}
-          onChange={(e) => {
-            setJd(e.target.value)
-            try {
-              sessionStorage.setItem('oriz-resume:jd', e.target.value)
-            } catch {
-              /* ignore */
-            }
-          }}
-          placeholder="Paste the target job posting here…"
-          rows={6}
-        />
-      </div>
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-lg">Job-match check</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm italic text-muted-foreground">
+          Paste a job description. Keyword-gap runs instantly, offline. AI bullet-tailoring lives on each Experience
+          bullet (the “Tailor” button) once you paste a JD here.
+        </p>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="jd">Job description</Label>
+          <Textarea
+            id="jd"
+            className="min-h-24"
+            value={jd}
+            onChange={(e) => {
+              setJd(e.target.value)
+              try {
+                sessionStorage.setItem('oriz-resume:jd', e.target.value)
+              } catch {
+                /* ignore */
+              }
+            }}
+            placeholder="Paste the target job posting here…"
+            rows={6}
+          />
+        </div>
 
-      {gap && (
-        <div className="gap-meter">
-          <div className="r-item__head">
-            <strong>Keyword coverage</strong>
-            <span>{gap.score}%</span>
-          </div>
-          <div className="gap-bar">
-            <i style={{ width: `${gap.score}%` }} />
-          </div>
-          {gap.missing.length > 0 && (
-            <>
-              <p className="empty-hint" style={{ marginTop: '0.75rem' }}>
-                Missing keywords — weave the true ones into your bullets:
-              </p>
-              <div className="tag-list">
-                {gap.missing.slice(0, 30).map((k) => (
-                  <span className="tag tag--miss" key={k}>
+        {gap && (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-baseline justify-between">
+              <strong>Keyword coverage</strong>
+              <span>{gap.score}%</span>
+            </div>
+            <Progress value={gap.score} aria-label="Keyword coverage" />
+            {gap.missing.length > 0 && (
+              <>
+                <p className="text-sm italic text-muted-foreground">
+                  Missing keywords — weave the true ones into your bullets:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {gap.missing.slice(0, 30).map((k) => (
+                    <Badge variant="destructive" key={k}>
+                      {k}
+                    </Badge>
+                  ))}
+                </div>
+              </>
+            )}
+            {gap.matched.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {gap.matched.slice(0, 20).map((k) => (
+                  <Badge variant="secondary" key={k}>
                     {k}
-                  </span>
+                  </Badge>
                 ))}
               </div>
-            </>
-          )}
-          {gap.matched.length > 0 && (
-            <div className="tag-list">
-              {gap.matched.slice(0, 20).map((k) => (
-                <span className="tag tag--have" key={k}>
-                  {k}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+            )}
+          </div>
+        )}
+      </CardContent>
+    </Card>
   )
 }

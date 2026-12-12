@@ -1,3 +1,8 @@
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
+import { Button } from '@chirag127/oriz-shell/ui/button'
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
+import { Input } from '@chirag127/oriz-shell/ui/input'
+import { Label } from '@chirag127/oriz-shell/ui/label'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import {
   emptyResume,
@@ -10,6 +15,7 @@ import {
 import { load, save, clear, serialize, parseResume, fileName } from '../lib/storage'
 import ResumePreview from './ResumePreview'
 import AiPanel from './AiPanel'
+import { Textarea } from './ui/textarea'
 
 const ACCENTS = ['#b3541e', '#14213d', '#1b5e20', '#6a1b9a', '#0d47a1', '#37474f']
 
@@ -216,38 +222,29 @@ export default function Builder() {
   return (
     <div className="builder">
       <div className="toolbar">
-        <button className="btn btn--accent" onClick={doPrint}>
-          Download PDF
-        </button>
-        <button className="btn btn--ghost btn--sm" onClick={exportJson}>
+        <Button onClick={doPrint}>Download PDF</Button>
+        <Button variant="outline" size="sm" onClick={exportJson}>
           Export JSON
-        </button>
-        <button className="btn btn--ghost btn--sm" onClick={() => fileInput.current?.click()}>
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => fileInput.current?.click()}>
           Import JSON
-        </button>
-        <input
-          ref={fileInput}
-          type="file"
-          accept="application/json,.json"
-          onChange={onFile}
-          hidden
-        />
-        <button className="btn btn--ghost btn--sm" onClick={loadSample}>
+        </Button>
+        <input ref={fileInput} type="file" accept="application/json,.json" onChange={onFile} hidden />
+        <Button variant="outline" size="sm" onClick={loadSample}>
           Load sample
-        </button>
-        <button className="btn btn--ghost btn--sm" onClick={reset}>
+        </Button>
+        <Button variant="outline" size="sm" onClick={reset}>
           Reset
-        </button>
+        </Button>
         <span className="toolbar__spacer" />
-        <span className="toolbar__status" data-saved={saved}>
+        <Badge variant={saved ? 'secondary' : 'outline'} data-saved={saved}>
           {saved ? 'Saved locally' : 'Saving…'}
-        </span>
+        </Badge>
       </div>
 
       {/* FORM PANE */}
       <div className="form-pane">
-        <section className="section">
-          <h2>Details</h2>
+        <Section title="Details">
           <div className="grid-2">
             <Field label="Full name" value={data.basics.name} onChange={(v) => setBasic('name', v)} />
             <Field label="Headline / title" value={data.basics.title} onChange={(v) => setBasic('title', v)} />
@@ -258,9 +255,9 @@ export default function Builder() {
             <Field label="LinkedIn" value={data.basics.linkedin} onChange={(v) => setBasic('linkedin', v)} />
             <Field label="GitHub" value={data.basics.github} onChange={(v) => setBasic('github', v)} />
           </div>
-          <div className="field" style={{ marginTop: '1rem' }}>
-            <label htmlFor="summary">Summary</label>
-            <textarea
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="summary">Summary</Label>
+            <Textarea
               id="summary"
               value={data.basics.summary}
               onChange={(e) => setBasic('summary', e.target.value)}
@@ -268,177 +265,228 @@ export default function Builder() {
               placeholder="2–3 sentences: who you are, your edge, quantified impact."
             />
           </div>
-        </section>
+        </Section>
 
         {/* Experience */}
-        <section className="section">
-          <h2>Experience</h2>
-          {data.experience.length === 0 && <p className="empty-hint">No roles yet — add your most recent first.</p>}
+        <Section title="Experience">
+          {data.experience.length === 0 && (
+            <p className="text-sm italic text-muted-foreground">No roles yet — add your most recent first.</p>
+          )}
           {data.experience.map((e, idx) => (
-            <div className="entry" key={e.id}>
-              <div className="entry__head">
-                <strong>{e.role || e.company || `Role ${idx + 1}`}</strong>
-                <div className="entry__controls">
-                  <button className="icon-btn" onClick={() => moveExp(e.id, -1)} aria-label="Move up">↑</button>
-                  <button className="icon-btn" onClick={() => moveExp(e.id, 1)} aria-label="Move down">↓</button>
-                  <button className="icon-btn" onClick={() => rmExp(e.id)} aria-label="Remove">✕</button>
+            <Card size="sm" key={e.id}>
+              <CardHeader>
+                <CardTitle>{e.role || e.company || `Role ${idx + 1}`}</CardTitle>
+                <CardAction className="flex gap-1">
+                  <Button variant="outline" size="icon-xs" onClick={() => moveExp(e.id, -1)} aria-label="Move up">
+                    ↑
+                  </Button>
+                  <Button variant="outline" size="icon-xs" onClick={() => moveExp(e.id, 1)} aria-label="Move down">
+                    ↓
+                  </Button>
+                  <Button variant="outline" size="icon-xs" onClick={() => rmExp(e.id)} aria-label="Remove">
+                    ✕
+                  </Button>
+                </CardAction>
+              </CardHeader>
+              <CardContent>
+                <div className="grid-2">
+                  <Field label="Role" value={e.role} onChange={(v) => setExp(e.id, 'role', v)} />
+                  <Field label="Company" value={e.company} onChange={(v) => setExp(e.id, 'company', v)} />
+                  <Field label="Location" value={e.location} onChange={(v) => setExp(e.id, 'location', v)} />
+                  <div />
+                  <Field label="Start (YYYY-MM)" value={e.start} onChange={(v) => setExp(e.id, 'start', v)} placeholder="2022-03" />
+                  <Field
+                    label="End (YYYY-MM)"
+                    value={e.end}
+                    onChange={(v) => setExp(e.id, 'end', v)}
+                    placeholder="2024-01"
+                    disabled={e.current}
+                  />
                 </div>
-              </div>
-              <div className="grid-2">
-                <Field label="Role" value={e.role} onChange={(v) => setExp(e.id, 'role', v)} />
-                <Field label="Company" value={e.company} onChange={(v) => setExp(e.id, 'company', v)} />
-                <Field label="Location" value={e.location} onChange={(v) => setExp(e.id, 'location', v)} />
-                <div />
-                <Field label="Start (YYYY-MM)" value={e.start} onChange={(v) => setExp(e.id, 'start', v)} placeholder="2022-03" />
-                <Field
-                  label="End (YYYY-MM)"
-                  value={e.end}
-                  onChange={(v) => setExp(e.id, 'end', v)}
-                  placeholder="2024-01"
-                  disabled={e.current}
-                />
-              </div>
-              <label style={{ fontSize: '0.82rem', display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-                <input type="checkbox" checked={e.current} onChange={(ev) => setExp(e.id, 'current', ev.target.checked)} />
-                I currently work here
-              </label>
-              <div style={{ marginTop: '0.75rem' }}>
-                <label style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'var(--muted-foreground)' }}>
-                  Bullets
-                </label>
-                {e.bullets.map((b, i) => {
-                  const key = `exp:${e.id}:${i}`
-                  return (
-                    <div className="bullet-row" key={i}>
-                      <textarea
-                        value={b}
-                        onChange={(ev) => setBullet(e.id, i, ev.target.value)}
-                        rows={2}
-                        placeholder="Led / shipped / cut … with a number."
-                      />
-                      <div className="bullet-actions">
-                        <button
-                          className="icon-btn icon-btn--ai"
-                          disabled={ai.busy || !b.trim()}
-                          onClick={() => runBulletAi(key + ':rw', b, 'rewrite', (out) => setBullet(e.id, i, out))}
-                          title="Rewrite stronger with AI"
-                        >
-                          {ai.busy && ai.key === key + ':rw' ? <span className="spinner" /> : 'AI ✎'}
-                        </button>
-                        <button
-                          className="icon-btn icon-btn--ai"
-                          disabled={ai.busy || !b.trim() || !hasJd()}
-                          onClick={() => runBulletAi(key + ':t', b, 'tailor', (out) => setBullet(e.id, i, out))}
-                          title={hasJd() ? 'Tailor to the pasted job description' : 'Paste a job description below first'}
-                        >
-                          {ai.busy && ai.key === key + ':t' ? <span className="spinner" /> : 'Tailor'}
-                        </button>
-                        <button className="icon-btn" onClick={() => rmBullet(e.id, i)} aria-label="Remove bullet">–</button>
+                <Label className="text-xs font-normal">
+                  <input
+                    type="checkbox"
+                    checked={e.current}
+                    onChange={(ev) => setExp(e.id, 'current', ev.target.checked)}
+                  />
+                  I currently work here
+                </Label>
+                <div className="flex flex-col gap-2">
+                  <Label className="text-xs uppercase tracking-wider text-muted-foreground">Bullets</Label>
+                  {e.bullets.map((b, i) => {
+                    const key = `exp:${e.id}:${i}`
+                    return (
+                      <div className="bullet-row" key={i}>
+                        <Textarea
+                          className="min-h-11"
+                          value={b}
+                          onChange={(ev) => setBullet(e.id, i, ev.target.value)}
+                          rows={2}
+                          placeholder="Led / shipped / cut … with a number."
+                        />
+                        <div className="bullet-actions">
+                          <Button
+                            variant="outline"
+                            size="xs"
+                            disabled={ai.busy || !b.trim()}
+                            onClick={() => runBulletAi(key + ':rw', b, 'rewrite', (out) => setBullet(e.id, i, out))}
+                            title="Rewrite stronger with AI"
+                          >
+                            {ai.busy && ai.key === key + ':rw' ? <span className="spinner" /> : 'AI ✎'}
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="xs"
+                            disabled={ai.busy || !b.trim() || !hasJd()}
+                            onClick={() => runBulletAi(key + ':t', b, 'tailor', (out) => setBullet(e.id, i, out))}
+                            title={hasJd() ? 'Tailor to the pasted job description' : 'Paste a job description below first'}
+                          >
+                            {ai.busy && ai.key === key + ':t' ? <span className="spinner" /> : 'Tailor'}
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="icon-xs"
+                            onClick={() => rmBullet(e.id, i)}
+                            aria-label="Remove bullet"
+                          >
+                            –
+                          </Button>
+                        </div>
                       </div>
-                    </div>
-                  )
-                })}
-                {ai.error && ai.key.startsWith(`exp:${e.id}`) === false && null}
-                <button className="icon-btn add-btn" onClick={() => addBullet(e.id)}>+ bullet</button>
-              </div>
-            </div>
+                    )
+                  })}
+                  <Button variant="outline" size="xs" className="w-fit" onClick={() => addBullet(e.id)}>
+                    + bullet
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           ))}
           {ai.error && <p className="ai-error">{ai.error}</p>}
-          <button className="btn btn--ghost btn--sm add-btn" onClick={addExp}>+ Add role</button>
-        </section>
+          <Button variant="outline" size="sm" className="w-fit" onClick={addExp}>
+            + Add role
+          </Button>
+        </Section>
 
         {/* Projects */}
-        <section className="section">
-          <h2>Projects</h2>
-          {data.projects.length === 0 && <p className="empty-hint">Optional — side projects, OSS, notable work.</p>}
+        <Section title="Projects">
+          {data.projects.length === 0 && (
+            <p className="text-sm italic text-muted-foreground">Optional — side projects, OSS, notable work.</p>
+          )}
           {data.projects.map((p, idx) => (
-            <div className="entry" key={p.id}>
-              <div className="entry__head">
-                <strong>{p.name || `Project ${idx + 1}`}</strong>
-                <div className="entry__controls">
-                  <button className="icon-btn" onClick={() => rmProj(p.id)} aria-label="Remove">✕</button>
+            <Card size="sm" key={p.id}>
+              <CardHeader>
+                <CardTitle>{p.name || `Project ${idx + 1}`}</CardTitle>
+                <CardAction>
+                  <Button variant="outline" size="icon-xs" onClick={() => rmProj(p.id)} aria-label="Remove">
+                    ✕
+                  </Button>
+                </CardAction>
+              </CardHeader>
+              <CardContent>
+                <div className="grid-2">
+                  <Field label="Name" value={p.name} onChange={(v) => setProj(p.id, 'name', v)} />
+                  <Field label="Link" value={p.link} onChange={(v) => setProj(p.id, 'link', v)} />
                 </div>
-              </div>
-              <div className="grid-2">
-                <Field label="Name" value={p.name} onChange={(v) => setProj(p.id, 'name', v)} />
-                <Field label="Link" value={p.link} onChange={(v) => setProj(p.id, 'link', v)} />
-              </div>
-              <Field label="Description" value={p.description} onChange={(v) => setProj(p.id, 'description', v)} />
-              {p.bullets.map((b, i) => (
-                <div className="bullet-row" key={i}>
-                  <textarea value={b} onChange={(ev) => setProjBullet(p.id, i, ev.target.value)} rows={1} placeholder="Highlight" />
-                </div>
-              ))}
-              <button className="icon-btn add-btn" onClick={() => addProjBullet(p.id)}>+ highlight</button>
-            </div>
+                <Field label="Description" value={p.description} onChange={(v) => setProj(p.id, 'description', v)} />
+                {p.bullets.map((b, i) => (
+                  <div className="bullet-row" key={i}>
+                    <Textarea
+                      className="min-h-10"
+                      value={b}
+                      onChange={(ev) => setProjBullet(p.id, i, ev.target.value)}
+                      rows={1}
+                      placeholder="Highlight"
+                    />
+                  </div>
+                ))}
+                <Button variant="outline" size="xs" className="w-fit" onClick={() => addProjBullet(p.id)}>
+                  + highlight
+                </Button>
+              </CardContent>
+            </Card>
           ))}
-          <button className="btn btn--ghost btn--sm add-btn" onClick={addProj}>+ Add project</button>
-        </section>
+          <Button variant="outline" size="sm" className="w-fit" onClick={addProj}>
+            + Add project
+          </Button>
+        </Section>
 
         {/* Education */}
-        <section className="section">
-          <h2>Education</h2>
-          {data.education.length === 0 && <p className="empty-hint">Add degrees, certs, bootcamps.</p>}
+        <Section title="Education">
+          {data.education.length === 0 && (
+            <p className="text-sm italic text-muted-foreground">Add degrees, certs, bootcamps.</p>
+          )}
           {data.education.map((ed, idx) => (
-            <div className="entry" key={ed.id}>
-              <div className="entry__head">
-                <strong>{ed.school || `Education ${idx + 1}`}</strong>
-                <div className="entry__controls">
-                  <button className="icon-btn" onClick={() => rmEdu(ed.id)} aria-label="Remove">✕</button>
+            <Card size="sm" key={ed.id}>
+              <CardHeader>
+                <CardTitle>{ed.school || `Education ${idx + 1}`}</CardTitle>
+                <CardAction>
+                  <Button variant="outline" size="icon-xs" onClick={() => rmEdu(ed.id)} aria-label="Remove">
+                    ✕
+                  </Button>
+                </CardAction>
+              </CardHeader>
+              <CardContent>
+                <div className="grid-2">
+                  <Field label="School" value={ed.school} onChange={(v) => setEdu(ed.id, 'school', v)} />
+                  <Field label="Degree" value={ed.degree} onChange={(v) => setEdu(ed.id, 'degree', v)} />
+                  <Field label="Field" value={ed.field} onChange={(v) => setEdu(ed.id, 'field', v)} />
+                  <Field label="Location" value={ed.location} onChange={(v) => setEdu(ed.id, 'location', v)} />
+                  <Field label="Start" value={ed.start} onChange={(v) => setEdu(ed.id, 'start', v)} placeholder="2011" />
+                  <Field label="End" value={ed.end} onChange={(v) => setEdu(ed.id, 'end', v)} placeholder="2015" />
                 </div>
-              </div>
-              <div className="grid-2">
-                <Field label="School" value={ed.school} onChange={(v) => setEdu(ed.id, 'school', v)} />
-                <Field label="Degree" value={ed.degree} onChange={(v) => setEdu(ed.id, 'degree', v)} />
-                <Field label="Field" value={ed.field} onChange={(v) => setEdu(ed.id, 'field', v)} />
-                <Field label="Location" value={ed.location} onChange={(v) => setEdu(ed.id, 'location', v)} />
-                <Field label="Start" value={ed.start} onChange={(v) => setEdu(ed.id, 'start', v)} placeholder="2011" />
-                <Field label="End" value={ed.end} onChange={(v) => setEdu(ed.id, 'end', v)} placeholder="2015" />
-              </div>
-              <Field label="Note (honours, GPA…)" value={ed.note} onChange={(v) => setEdu(ed.id, 'note', v)} />
-            </div>
+                <Field label="Note (honours, GPA…)" value={ed.note} onChange={(v) => setEdu(ed.id, 'note', v)} />
+              </CardContent>
+            </Card>
           ))}
-          <button className="btn btn--ghost btn--sm add-btn" onClick={addEdu}>+ Add education</button>
-        </section>
+          <Button variant="outline" size="sm" className="w-fit" onClick={addEdu}>
+            + Add education
+          </Button>
+        </Section>
 
         {/* Skills */}
-        <section className="section">
-          <h2>Skills</h2>
-          {data.skills.length === 0 && <p className="empty-hint">Group by category — e.g. Languages, Infra.</p>}
+        <Section title="Skills">
+          {data.skills.length === 0 && (
+            <p className="text-sm italic text-muted-foreground">Group by category — e.g. Languages, Infra.</p>
+          )}
           {data.skills.map((s) => (
-            <div className="grid-2" key={s.id} style={{ marginBottom: '0.75rem', gridTemplateColumns: '1fr 2fr auto', alignItems: 'end' }}>
+            <div className="grid items-end gap-3 sm:grid-cols-[1fr_2fr_auto]" key={s.id}>
               <Field label="Category" value={s.category} onChange={(v) => setSkill(s.id, 'category', v)} />
               <Field label="Items (comma-separated)" value={s.items} onChange={(v) => setSkill(s.id, 'items', v)} />
-              <button className="icon-btn" onClick={() => rmSkill(s.id)} aria-label="Remove" style={{ marginBottom: '1rem' }}>✕</button>
+              <Button variant="outline" size="icon-sm" onClick={() => rmSkill(s.id)} aria-label="Remove">
+                ✕
+              </Button>
             </div>
           ))}
-          <button className="btn btn--ghost btn--sm add-btn" onClick={addSkill}>+ Add skill group</button>
-        </section>
+          <Button variant="outline" size="sm" className="w-fit" onClick={addSkill}>
+            + Add skill group
+          </Button>
+        </Section>
 
         {/* Template + accent */}
-        <section className="section">
-          <h2>Template</h2>
-          <div className="template-picker">
+        <Section title="Template">
+          <div className="flex flex-wrap gap-3">
             {TEMPLATES.map((t) => (
-              <button
+              <Button
                 key={t.id}
-                className="template-chip"
+                variant={data.template === t.id ? 'secondary' : 'outline'}
+                className={`h-auto min-w-[130px] flex-col items-start px-3 py-2 text-left whitespace-normal ${data.template === t.id ? 'border-primary' : ''}`}
                 aria-pressed={data.template === t.id}
                 onClick={() => setTemplate(t.id)}
               >
-                <strong>{t.name}</strong>
-                <span>{t.blurb}</span>
-              </button>
+                <strong className="text-sm font-semibold">{t.name}</strong>
+                <span className="text-xs font-normal text-muted-foreground">{t.blurb}</span>
+              </Button>
             ))}
           </div>
-          <div className="accent-row">
-            <label style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'var(--muted-foreground)' }}>
-              Accent
-            </label>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Label className="text-xs uppercase tracking-wider text-muted-foreground">Accent</Label>
             {ACCENTS.map((a) => (
-              <button
+              <Button
                 key={a}
-                className="accent-swatch"
+                variant="outline"
+                size="icon-xs"
+                className={`size-7 rounded-full border-2 p-0 ${data.accent === a ? 'scale-110 border-foreground' : 'border-border'}`}
                 style={{ background: a }}
                 aria-pressed={data.accent === a}
                 aria-label={`Accent ${a}`}
@@ -446,7 +494,7 @@ export default function Builder() {
               />
             ))}
           </div>
-        </section>
+        </Section>
 
         {/* AI / job match */}
         <AiPanel data={data} />
@@ -461,6 +509,17 @@ export default function Builder() {
         </div>
       </div>
     </div>
+  )
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-lg">{title}</CardTitle>
+      </CardHeader>
+      <CardContent>{children}</CardContent>
+    </Card>
   )
 }
 
@@ -481,9 +540,9 @@ function Field({
 }) {
   const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + useId()
   return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
-      <input
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      <Input
         id={id}
         type={type}
         value={value}

@@ -1,4 +1,5 @@
 ---
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
 import Base from '../layouts/Base.astro'
 import Builder from '../components/Builder.tsx'
 
@@ -19,9 +20,15 @@ const features = [
   </div>
   <ul class="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))]">
     {features.map((f) => (
-      <li class="rounded-lg border bg-card p-4">
-        <h2 class="text-lg font-semibold">{f.h}</h2>
-        <p class="mt-1 text-sm text-muted-foreground">{f.p}</p>
+      <li class="list-none">
+        <Card size="sm" className="h-full">
+          <CardHeader>
+            <CardTitle className="text-base">{f.h}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p class="text-sm text-muted-foreground">{f.p}</p>
+          </CardContent>
+        </Card>
       </li>
     ))}
   </ul>
