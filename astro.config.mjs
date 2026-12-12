@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
-import AstroPwa from '@vite-pwa/astro'
+import { AstroPWAIntegration as AstroPwa } from '@vite-pwa/astro'
 
 export default defineConfig({
   site: 'https://resume.oriz.in',

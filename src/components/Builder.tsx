@@ -303,7 +303,7 @@ export default function Builder() {
                 I currently work here
               </label>
               <div style={{ marginTop: '0.75rem' }}>
-                <label style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'var(--ink-soft)' }}>
+                <label style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'var(--muted-foreground)' }}>
                   Bullets
                 </label>
                 {e.bullets.map((b, i) => {
@@ -432,7 +432,7 @@ export default function Builder() {
             ))}
           </div>
           <div className="accent-row">
-            <label style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'var(--ink-soft)' }}>
+            <label style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'var(--muted-foreground)' }}>
               Accent
             </label>
             {ACCENTS.map((a) => (

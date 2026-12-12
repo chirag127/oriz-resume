@@ -1,0 +1,24 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; }
+
+.btn {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover { opacity: 0.9; }
+.btn--ghost { background: transparent; color: var(--foreground); border-color: var(--border); }
+.btn--ghost:hover { background: var(--muted); opacity: 1; }
+.btn--accent { background: var(--primary); }
+.btn--sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
