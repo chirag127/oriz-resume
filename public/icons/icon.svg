@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="oriz Resume">
-  <rect width="512" height="512" rx="96" fill="#14213d"/>
-  <rect x="140" y="96" width="232" height="304" rx="18" fill="#f7f4ee"/>
-  <rect x="176" y="150" width="160" height="20" rx="10" fill="#b3541e"/>
-  <rect x="176" y="204" width="112" height="14" rx="7" fill="#33415c"/>
-  <rect x="176" y="238" width="160" height="14" rx="7" fill="#33415c"/>
-  <rect x="176" y="272" width="136" height="14" rx="7" fill="#33415c"/>
-  <rect x="176" y="306" width="160" height="14" rx="7" fill="#33415c"/>
-  <circle cx="372" cy="384" r="52" fill="#b3541e"/>
-  <path d="M372 360v48M348 384h48" stroke="#f7f4ee" stroke-width="12" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="oriz Resume" role="img" viewBox="0 0 512 512"><rect width="512" height="512" fill="#14213d" rx="96"/><rect width="232" height="304" x="140" y="96" fill="#f7f4ee" rx="18"/><rect width="160" height="20" x="176" y="150" fill="#b3541e" rx="10"/><rect width="112" height="14" x="176" y="204" fill="#33415c" rx="7"/><rect width="160" height="14" x="176" y="238" fill="#33415c" rx="7"/><rect width="136" height="14" x="176" y="272" fill="#33415c" rx="7"/><rect width="160" height="14" x="176" y="306" fill="#33415c" rx="7"/><circle cx="372" cy="384" r="52" fill="#b3541e"/><path stroke="#f7f4ee" stroke-linecap="round" stroke-width="12" d="M372 360v48M348 384h48"/></svg>

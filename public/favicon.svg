@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#14213d"/>
-  <rect x="16" y="12" width="32" height="40" rx="3" fill="#f7f4ee"/>
-  <rect x="21" y="19" width="22" height="3" rx="1.5" fill="#b3541e"/>
-  <rect x="21" y="27" width="16" height="2" rx="1" fill="#33415c"/>
-  <rect x="21" y="32" width="22" height="2" rx="1" fill="#33415c"/>
-  <rect x="21" y="37" width="19" height="2" rx="1" fill="#33415c"/>
-  <rect x="21" y="42" width="22" height="2" rx="1" fill="#33415c"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#14213d" rx="10"/><rect width="32" height="40" x="16" y="12" fill="#f7f4ee" rx="3"/><rect width="22" height="3" x="21" y="19" fill="#b3541e" rx="1.5"/><rect width="16" height="2" x="21" y="27" fill="#33415c" rx="1"/><rect width="22" height="2" x="21" y="32" fill="#33415c" rx="1"/><rect width="19" height="2" x="21" y="37" fill="#33415c" rx="1"/><rect width="22" height="2" x="21" y="42" fill="#33415c" rx="1"/></svg>
