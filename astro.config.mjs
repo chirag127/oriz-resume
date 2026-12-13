@@ -7,6 +7,8 @@ import { AstroPWAIntegration as AstroPwa } from '@vite-pwa/astro'
 
 export default defineConfig({
   site: 'https://resume.oriz.in',
+  // Set SITE_BASE to serve under a sub-path, for example /tools/productivity/resume/.
+  base: process.env.SITE_BASE || undefined,
   output: 'static',
   vite: { plugins: [tailwindcss()] },
   integrations: [
@@ -30,23 +32,23 @@ export default defineConfig({
         theme_color: '#14213d',
         background_color: '#f7f4ee',
         icons: [
-          { src: '/icons/icon-192.png', type: 'image/png', sizes: '192x192', purpose: 'any' },
-          { src: '/icons/icon-256.png', type: 'image/png', sizes: '256x256', purpose: 'any' },
-          { src: '/icons/icon-384.png', type: 'image/png', sizes: '384x384', purpose: 'any' },
-          { src: '/icons/icon-512.png', type: 'image/png', sizes: '512x512', purpose: 'any' },
-          { src: '/icons/maskable-512.png', type: 'image/png', sizes: '512x512', purpose: 'maskable' },
-          { src: '/icons/icon.svg', type: 'image/svg+xml', sizes: 'any', purpose: 'any' },
+          { src: 'icons/icon-192.png', type: 'image/png', sizes: '192x192', purpose: 'any' },
+          { src: 'icons/icon-256.png', type: 'image/png', sizes: '256x256', purpose: 'any' },
+          { src: 'icons/icon-384.png', type: 'image/png', sizes: '384x384', purpose: 'any' },
+          { src: 'icons/icon-512.png', type: 'image/png', sizes: '512x512', purpose: 'any' },
+          { src: 'icons/maskable-512.png', type: 'image/png', sizes: '512x512', purpose: 'maskable' },
+          { src: 'icons/icon.svg', type: 'image/svg+xml', sizes: 'any', purpose: 'any' },
         ],
         screenshots: [
           {
-            src: '/screenshots/desktop.png',
+            src: 'screenshots/desktop.png',
             type: 'image/png',
             sizes: '1280x800',
             form_factor: 'wide',
             label: 'oriz Resume — desktop builder',
           },
           {
-            src: '/screenshots/mobile.png',
+            src: 'screenshots/mobile.png',
             type: 'image/png',
             sizes: '390x844',
             label: 'oriz Resume — mobile builder',

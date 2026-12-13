@@ -11,11 +11,13 @@ interface Props {
   description?: string
 }
 const SITE = 'https://resume.oriz.in'
+// BASE_URL is '/' at the root and '/tools/productivity/resume/' when SITE_BASE is set.
+const B = import.meta.env.BASE_URL
 const {
   title = 'oriz Resume — free ATS resume builder, no signup',
   description = 'Free online ATS-friendly resume builder — fill a form, pick a template, live preview, and print to PDF. 100% in your browser, no upload, no signup.',
 } = Astro.props
-const ogImage = new URL('/screenshots/desktop.png', SITE).href
+const ogImage = new URL(`${B}screenshots/desktop.png`, SITE).href
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -38,20 +40,20 @@ const jsonLd = [
   },
 ]
 const nav = [
-  { label: 'Builder', href: '/#builder' },
+  { label: 'Builder', href: `${B}#builder` },
   { label: 'Source', href: 'https://github.com/chirag127/oriz-resume' },
 ]
 const side = [
-  { label: 'Overview', href: '/' },
-  { label: 'Builder', href: '/#builder' },
+  { label: 'Overview', href: B },
+  { label: 'Builder', href: `${B}#builder` },
 ]
 ---
 
 <BaseLayout title={title} description={description} siteName="Oriz Resume" siteUrl={SITE} jsonLd={jsonLd}>
   <Fragment slot="head">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="icon" href={`${B}favicon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${B}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${B}icons/icon-192.png`} />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Resume" />
@@ -63,9 +65,9 @@ const side = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
   </Fragment>
-  <Header slot="header" name="Oriz Resume" homeHref="/" section="Resume" nav={nav} />
+  <Header slot="header" name="Oriz Resume" homeHref={B} section="Resume" nav={nav} />
   <Sidebar slot="sidebar" items={side} label="Resume sections" />
   <slot />
   <Footer slot="footer" name="Oriz Resume" blurb="Free ATS resume builder. Runs in your browser, no upload, no signup." sectionTitle="Resume" links={nav} credit="Your data stays on your device." />
-  <script is:inline slot="body-end" src="/registerSW.js"></script>
+  <script is:inline slot="body-end" src={`${B}registerSW.js`}></script>
 </BaseLayout>

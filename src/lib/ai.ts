@@ -1,50 +1,62 @@
 // Thin wrappers over the shared @chirag127/oz-ai package. Imported dynamically
 // by the island ONLY when the user triggers an AI action — keeps it off the
 // initial bundle. All calls degrade gracefully; caller handles thrown errors.
-import { complete } from '@chirag127/oz-ai'
+import { createAiClient } from '@chirag127/oz-ai'
 
 const SYS =
   'You are a concise resume editor. Return ONLY the requested text, no preamble, ' +
   'no markdown fences, no commentary. Use strong action verbs, quantify impact, ' +
   'keep ATS-friendly plain wording. One line per bullet.'
 
+// Resume text is personal data. 'no-log' skips providers that may log prompts.
+const ai = createAiClient()
+
+async function ask(prompt: string, signal?: AbortSignal): Promise<string> {
+  const text = await ai.chat({
+    messages: [
+      { role: 'system', content: SYS },
+      { role: 'user', content: prompt },
+    ],
+    privacy: 'no-log',
+    signal,
+  }).text
+  return clean(text)
+}
+
 /** Rewrite a single bullet stronger. Returns plain text. */
-export async function rewriteBullet(bullet: string, signal?: AbortSignal): Promise<string> {
-  const out = await complete(
+export function rewriteBullet(bullet: string, signal?: AbortSignal): Promise<string> {
+  return ask(
     `Rewrite this resume bullet to be stronger and quantified. Keep it one line:\n\n${bullet}`,
-    { system: SYS, signal, temperature: 0.6 },
+    signal,
   )
-  return clean(out)
 }
 
 /** Tailor a bullet toward a specific job description. */
-export async function tailorBullet(
+export function tailorBullet(
   bullet: string,
   jobDescription: string,
   signal?: AbortSignal,
 ): Promise<string> {
-  const out = await complete(
+  return ask(
     `Job description:\n${jobDescription.slice(0, 2000)}\n\n` +
       `Rewrite this resume bullet so it aligns with the job above, ` +
       `weaving in relevant keywords truthfully. One line:\n\n${bullet}`,
-    { system: SYS, signal, temperature: 0.6 },
+    signal,
   )
-  return clean(out)
 }
 
 /** Generate a professional summary from the role + a few bullets. */
-export async function draftSummary(
+export function draftSummary(
   title: string,
   bullets: string[],
   signal?: AbortSignal,
 ): Promise<string> {
-  const out = await complete(
+  return ask(
     `Write a 2-3 sentence professional summary for a "${title}". ` +
       `Base it on these highlights:\n- ${bullets.slice(0, 6).join('\n- ')}\n` +
       `Third person implied, no "I". Quantify where possible.`,
-    { system: SYS, signal, temperature: 0.7 },
+    signal,
   )
-  return clean(out)
 }
 
 function clean(s: string): string {
