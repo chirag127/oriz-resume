@@ -1,25 +1,15 @@
 // Thin wrappers over the shared @chirag127/oz-ai package. Imported dynamically
 // by the island ONLY when the user triggers an AI action — keeps it off the
 // initial bundle. All calls degrade gracefully; caller handles thrown errors.
-import { createAiClient } from '@chirag127/oz-ai'
+import { complete } from '@chirag127/oz-ai'
 
 const SYS =
   'You are a concise resume editor. Return ONLY the requested text, no preamble, ' +
   'no markdown fences, no commentary. Use strong action verbs, quantify impact, ' +
   'keep ATS-friendly plain wording. One line per bullet.'
 
-// Resume text is personal data. 'no-log' skips providers that may log prompts.
-const ai = createAiClient()
-
 async function ask(prompt: string, signal?: AbortSignal): Promise<string> {
-  const text = await ai.chat({
-    messages: [
-      { role: 'system', content: SYS },
-      { role: 'user', content: prompt },
-    ],
-    privacy: 'no-log',
-    signal,
-  }).text
+  const text = await complete(prompt, { system: SYS, signal })
   return clean(text)
 }
 
