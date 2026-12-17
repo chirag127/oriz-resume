@@ -2,7 +2,7 @@
 
 > ATS-clean resume builder that runs entirely in your browser — form in, typeset PDF out.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-yellow.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-resume?style=social)](https://github.com/chirag127/oriz-resume/stargazers)
 [![last commit](https://img.shields.io/github/last-commit/chirag127/oriz-resume)](https://github.com/chirag127/oriz-resume/commits/main)
 [![Astro](https://img.shields.io/badge/built%20with-Astro-ff5d01?logo=astro&logoColor=white)](https://astro.build)
@@ -78,4 +78,4 @@ Stable.
 
 ## License
 
-MIT © 2026 Chirag Singhal
+AGPL-3.0-or-later © 2026 Chirag Singhal
